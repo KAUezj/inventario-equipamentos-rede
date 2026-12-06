@@ -1,23 +1,15 @@
-# Inventário de Equipamentos de Rede
+# Inventario de Equipamentos de Rede (v0.3)
 
-Protótipo funcional para gestão e consulta de inventário de equipamentos de rede em formato CSV, desenvolvido no âmbito da unidade curricular / trabalho experimental em equipa (Sprint 2 — `v0.2`).
+Aplicacao CLI em Python para gestao de inventario de equipamentos de rede com persistencia em CSV e validacao automatizada.
 
-## Arquitetura do Repositório
+## Como Executar
 
-```text
-inventario-equipamentos-rede/
-├── README.md                              # Visão geral, arquitetura e instruções de uso
-├── .gitignore                             # Ficheiros ignorados pelo Git
-├── app/                                   # Componentes adicionais / aplicação
-├── docs/                                  # Documentação do projeto
-│   ├── proposta-projeto.md
-│   ├── metodologia.md
-│   └── documentacao-tecnica.md
-├── inventario/                            # Dados operacionais do inventário
-│   └── inventario-equipamentos.csv
-├── modelos/                               # Modelo base normalizado
-│   └── modelo-inventario.csv
-├── src/                                   # Código-fonte do protótipo CLI
-│   └── inventario_cli.py
-└── tests/                                 # Testes unitários
-    └── test_inventario_cli.py
+- CLI: python3 src/inventario_cli.py
+- Testes unitarios: python3 -m unittest discover -s tests -v
+
+## Documentacao (E3 / v0.3)
+
+- Manual de Utilizador: docs/manual-utilizador.md
+- Documentacao Tecnica: docs/documentacao-tecnica.md
+- Casos de Teste: docs/casos-de-teste.md
+- Proposta e Metodologia: docs/proposta-projeto.md e docs/metodologia.md

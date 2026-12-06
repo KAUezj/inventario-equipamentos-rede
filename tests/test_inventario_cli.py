@@ -53,5 +53,19 @@ class TestInventarioCLI(unittest.TestCase):
         self.assertEqual(resultados[0]["ID"], "RTR-01")
 
 
+
+    def test_mac_invalido_e_id_inexistente(self) -> None:
+        with self.assertRaises(ValueError):
+            cli.validar_mac("ZZ:11:22:33:44:55")
+        with self.assertRaises(KeyError):
+            cli.atualizar_estado(self.base, "ID-INEXISTENTE", "Ativo")
+
+    def test_pesquisa_sem_resultados_e_resumo(self) -> None:
+        sem_match = cli.pesquisar_equipamentos(self.base, "NaoExisteEmLugarNenhum")
+        self.assertEqual(sem_match, [])
+        resumo = cli.resumo_estados(self.base)
+        self.assertEqual(sum(resumo.values()), len(self.base))
+
+
 if __name__ == "__main__":
     unittest.main()
